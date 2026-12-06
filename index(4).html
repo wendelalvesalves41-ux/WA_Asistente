@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050914">
+<title>WA IA — Assistente WA</title>
+<style>
+:root{--bg:#050914;--panel:#0b1424;--panel2:#101e33;--blue:#168cff;--cyan:#35c8ff;--text:#edf5ff;--muted:#8da3bd;--line:#1a3150}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -15%,#102d55 0,#050914 48%);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;min-height:100vh}
+.app{max-width:760px;margin:auto;min-height:100vh;display:flex;flex-direction:column;padding:16px}
+header{display:flex;align-items:center;gap:12px;padding:8px 2px 18px;border-bottom:1px solid var(--line)}
+.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#123d70,#07182e);border:1px solid #2366a5;display:grid;place-items:center;color:#62caff;font-weight:900;font-size:19px;box-shadow:0 0 24px #087bff35}
+.brand{flex:1}.brand h1{font-size:20px;margin:0;letter-spacing:.4px}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.status{font-size:11px;color:#72d6a5;background:#0d2a27;border:1px solid #1c5549;border-radius:30px;padding:6px 9px}
+main{flex:1;padding:22px 0 14px}.welcome{text-align:center;padding:22px 12px 20px}.orb{width:82px;height:82px;margin:0 auto 15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#55d5ff,#0875e8 45%,#071a37 75%);box-shadow:0 0 35px #168cff55;display:grid;place-items:center;font-size:30px}.welcome h2{margin:0 0 8px;font-size:23px}.welcome p{margin:0;color:var(--muted);line-height:1.5;font-size:14px}
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 20px}.quick button,.menu button{background:linear-gradient(145deg,#101f34,#0a1423);border:1px solid var(--line);border-radius:14px;color:var(--text);padding:13px;text-align:left;cursor:pointer}.quick button strong{display:block;font-size:13px;margin-bottom:4px}.quick button span{font-size:11px;color:var(--muted)}
+.chat{display:flex;flex-direction:column;gap:12px;padding:4px 0 16px}.msg{max-width:88%;padding:12px 14px;border-radius:16px;font-size:14px;line-height:1.5;white-space:pre-wrap}.bot{align-self:flex-start;background:#0d1c30;border:1px solid #1a3555;border-bottom-left-radius:5px}.user{align-self:flex-end;background:linear-gradient(135deg,#126bc4,#124b91);border:1px solid #247ed2;border-bottom-right-radius:5px}
+.composer{position:sticky;bottom:0;background:linear-gradient(180deg,#05091400,#050914 18%);padding:12px 0 8px}.inputrow{display:flex;align-items:center;gap:8px;background:#0b1728;border:1px solid #24466b;border-radius:18px;padding:8px}.inputrow input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--text);font-size:14px;padding:8px}.iconbtn,.send{width:40px;height:40px;border:1px solid #24466b;border-radius:13px;background:#10243d;color:#b9e6ff;font-size:17px;cursor:pointer}.send{background:linear-gradient(135deg,#168cff,#0755b4);border:0;color:white;font-size:14px;font-weight:700;width:68px}
+.actions{display:flex;gap:8px;margin-top:9px}.action{flex:1;border:1px solid var(--line);background:#0a1525;color:#b9cce2;border-radius:12px;padding:10px 6px;font-size:12px;cursor:pointer}.action.active{border-color:#168cff;color:#70ceff;background:#0c2340}
+.section{display:none}.section.active{display:block}.section h2{font-size:19px;margin:6px 0 14px}.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.menu button{font-size:13px}.menu button span{display:block;color:var(--muted);font-size:11px;margin-top:5px}.panel{background:#0b1728;border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0}.panel h3{margin:0 0 7px;font-size:14px}.panel p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.bottomnav{display:flex;justify-content:space-around;border-top:1px solid var(--line);padding:12px 0 2px;margin-top:10px}.bottomnav button{background:none;border:0;color:var(--muted);font-size:11px;cursor:pointer}.bottomnav button b{display:block;font-size:19px;margin-bottom:3px}.bottomnav button.active{color:#58c7ff}
+.notice{font-size:11px;color:#8298b2;text-align:center;line-height:1.45;margin:8px 5px 0}
+@media(max-width:420px){.app{padding:12px}.welcome{padding-top:18px}.quick{gap:8px}.quick button{padding:11px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="logo">WA</div>
+ <div class="brand"><h1>WA IA</h1><p>Sua inteligência artificial pessoal</p></div>
+ <div class="status">● Interface pronta</div>
+</header>
+<main>
+ <section id="home" class="section active">
+  <div class="welcome"><div class="orb">✦</div><h2>Olá! Eu sou a Assistente WA.</h2><p>Estou aqui para conversar, pesquisar, organizar ideias e ajudar você. O que vamos fazer hoje?</p></div>
+  <div class="quick">
+   <button onclick="suggest('Pesquise informações atualizadas sobre um assunto.')"><strong>⌕ Pesquisar na internet</strong><span>Encontrar e comparar informações</span></button>
+   <button onclick="suggest('Quero estudar e entender um assunto.')"><strong>▤ Estudos e explicações</strong><span>Aprender passo a passo</span></button>
+   <button onclick="suggest('Quero analisar uma imagem ou documento.')"><strong>▧ Imagens e documentos</strong><span>Preparado para anexos</span></button>
+   <button onclick="showSection('live')"><strong>◉ Conversa ao vivo</strong><span>Área preparada para voz</span></button>
+  </div>
+  <div id="chat" class="chat"><div class="msg bot">Olá! Sou a Assistente WA. Esta é a interface inicial do projeto. Quando conectarmos o serviço de inteligência artificial, poderei responder às suas perguntas de verdade.</div></div>
+ </section>
+ <section id="history" class="section"><h2>Histórico de conversas</h2><div class="panel"><h3>Suas conversas aparecerão aqui</h3><p>O histórico será salvo por conta quando conectarmos o banco de dados e a autenticação.</p></div></section>
+ <section id="memory" class="section"><h2>Memória inteligente</h2><div class="panel"><h3>Memória pessoal</h3><p>Espaço para preferências e informações que você autorizar guardar.</p></div><div class="panel"><h3>Banco de conhecimentos</h3><p>Pesquisas, fontes, resumos e conhecimentos organizados para recuperação futura.</p></div></section>
+ <section id="live" class="section"><h2>Conversa ao vivo</h2><div class="panel" style="text-align:center;padding:28px 16px"><div class="orb">♫</div><h3>Assistente WA</h3><p>O modo de conversa ao vivo será conectado a um serviço de áudio em tempo real. O botão abaixo é apenas demonstrativo nesta versão.</p><button class="action" onclick="alert('A conversa ao vivo será ativada após a integração de áudio.')">◉ Iniciar conversa ao vivo</button></div></section>
+ <section id="tools" class="section"><h2>Ferramentas da WA IA</h2><div class="menu">
+  <button onclick="suggest('Ajude-me a traduzir um texto.')">🌐 Tradução<span>Idiomas e textos</span></button>
+  <button onclick="suggest('Faça um resumo deste conteúdo: ')">▤ Resumos<span>Resumir conteúdos</span></button>
+  <button onclick="suggest('Ajude-me a calcular: ')">＋ Cálculos<span>Contas e conversões</span></button>
+  <button onclick="suggest('Compare estes produtos para mim: ')">⌕ Comparações<span>Produtos e preços</span></button>
+  <button onclick="suggest('Ajude-me a escrever uma mensagem sobre: ')">✎ Escrita<span>Mensagens e textos</span></button>
+  <button onclick="suggest('Quero organizar minhas tarefas: ')">✓ Organização<span>Planos e tarefas</span></button>
+ </div></section>
+ <section id="profile" class="section"><h2>Perfil e configurações</h2><div class="panel"><h3>Conta WA IA</h3><p>Login por e-mail ou Google, perfil individual e autenticação biométrica serão configurados nas próximas etapas.</p></div><div class="panel"><h3>Voz e palavra-chave</h3><p>Palavra de ativação oficial: “Assistente WA”. O reconhecimento em segundo plano exigirá serviço Android nativo, permissões e notificação visível.</p></div><div class="panel"><h3>Privacidade e segurança</h3><p>Você poderá controlar histórico, memória, permissões, dados e escuta por voz.</p></div><div class="panel"><h3>Personalidade</h3><p>Natural, descontraída, formal, objetiva ou explicativa.</p></div></section>
+</main>
+<div class="composer" id="composer">
+ <div class="inputrow"><button class="iconbtn" title="Anexar" onclick="alert('O envio de imagens e PDFs será conectado na etapa de anexos.')">＋</button><input id="message" placeholder="Converse com a Assistente WA..." onkeydown="if(event.key==='Enter')sendMessage()"><button class="iconbtn" title="Microfone" onclick="voiceDemo()">🎙</button><button class="send" onclick="sendMessage()">ENVIAR</button></div>
+ <div class="actions"><button class="action" onclick="voiceDemo()">🎙 Microfone</button><button class="action" onclick="showSection('live')">◉ Conversa ao vivo</button></div>
+ <div class="notice">Versão de interface demonstrativa. IA, pesquisa web, contas, memória na nuvem e voz precisam de integrações próprias.</div>
+</div>
+<nav class="bottomnav">
+ <button class="active" onclick="showSection('home',this)"><b>⌂</b>Início</button>
+ <button onclick="showSection('history',this)"><b>▤</b>Histórico</button>
+ <button onclick="showSection('memory',this)"><b>◈</b>Memória</button>
+ <button onclick="showSection('tools',this)"><b>✧</b>Ferramentas</button>
+ <button onclick="showSection('profile',this)"><b>⚙</b>Perfil</button>
+</nav>
+</div>
+<script>
+function showSection(id,btn){document.querySelectorAll('main .section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById('composer').style.display=id==='home'?'block':'none';document.querySelectorAll('.bottomnav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');else{const map={home:0,history:1,memory:2,tools:3,profile:4};if(map[id]!==undefined)document.querySelectorAll('.bottomnav button')[map[id]].classList.add('active')}}
+function suggest(t){showSection('home');document.getElementById('message').value=t;document.getElementById('message').focus()}
+function sendMessage(){const input=document.getElementById('message'),v=input.value.trim();if(!v)return;const chat=document.getElementById('chat');const u=document.createElement('div');u.className='msg user';u.textContent=v;chat.appendChild(u);const b=document.createElement('div');b.className='msg bot';b.textContent='Recebi sua mensagem! Para gerar respostas inteligentes, precisamos conectar a WA IA a um servidor e a um serviço de inteligência artificial. Esta versão ainda é a interface visual.';chat.appendChild(b);input.value='';chat.scrollIntoView({behavior:'smooth',block:'end'})}
+function voiceDemo(){alert('O microfone será integrado com reconhecimento de fala nas próximas etapas.')}
+</script>
+</body>
+</html>
